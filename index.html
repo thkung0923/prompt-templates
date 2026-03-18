@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神級 Prompt 模板庫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08080c;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --surface3: #222233;
+  --border: #2a2a3c;
+  --text: #e4e4f0;
+  --text-dim: #7b7b99;
+  --text-muted: #55556a;
+  --accent: #00e5a0;
+  --blue: #4da6ff;
+  --orange: #ff9f43;
+  --pink: #ff6b9d;
+  --purple: #a78bfa;
+  --red: #ff6b6b;
+  --gold: #ffd700;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  line-height: 1.7;
+}
+
+/* Header */
+.header {
+  padding: 60px 24px 40px;
+  text-align: center;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.header h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+
+.header h1 span {
+  background: linear-gradient(135deg, var(--accent), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Philosophy bar */
+.philosophy {
+  max-width: 900px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+
+.philosophy-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 600px) {
+  .philosophy-inner { grid-template-columns: 1fr; }
+}
+
+.phil-item {
+  text-align: center;
+}
+
+.phil-item .icon {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.phil-item .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.phil-item .desc {
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* Tabs */
+.tabs-wrapper {
+  max-width: 900px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab:hover {
+  border-color: var(--text-dim);
+  color: var(--text);
+}
+
+.tab.active {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.tab .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Content */
+.content-wrapper {
+  max-width: 900px;
+  margin: 24px auto 60px;
+  padding: 0 24px;
+}
+
+.category-section {
+  display: none;
+}
+
+.category-section.active {
+  display: block;
+}
+
+/* Prompt Card */
+.prompt-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.prompt-card:hover {
+  border-color: rgba(255,255,255,0.1);
+}
+
+.card-header {
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card-title-area {
+  flex: 1;
+}
+
+.card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.card-scenario {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.card-toggle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  padding-top: 4px;
+  transition: color 0.2s;
+}
+
+.prompt-card.open .card-toggle { color: var(--accent); }
+
+.card-body {
+  display: none;
+  padding: 0 24px 24px;
+}
+
+.prompt-card.open .card-body { display: block; }
+
+/* Why it works */
+.why-section {
+  margin-bottom: 20px;
+}
+
+.why-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.why-text {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+/* Prompt block */
+.prompt-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.prompt-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface3);
+}
+
+.prompt-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.copy-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.copy-btn.copied {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.prompt-text {
+  padding: 16px;
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.prompt-text .placeholder {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+/* Tags */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.tag-constrain { background: rgba(0,229,160,0.1); color: var(--accent); }
+.tag-verify { background: rgba(255,159,67,0.1); color: var(--orange); }
+.tag-context { background: rgba(77,166,255,0.1); color: var(--blue); }
+.tag-format { background: rgba(167,139,250,0.1); color: var(--purple); }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1><span>Prompt</span> 設計模板庫</h1>
+  <p>不靠角色扮演、不靠花俏修辭。每個模板都基於三個核心原則：約束解空間、要求可驗證推理、給足情境限制。</p>
+</div>
+
+<div class="philosophy">
+  <div class="philosophy-inner">
+    <div class="phil-item">
+      <div class="label">原則一</div>
+      <div class="desc">約束 > 擴張<br>告訴 AI「不能做什麼」比「要做什麼」更有效</div>
+    </div>
+    <div class="phil-item">
+      <div class="label">原則二</div>
+      <div class="desc">可驗證推理<br>要求標注「事實 / 推論 / 假設」三層分離</div>
+    </div>
+    <div class="phil-item">
+      <div class="label">原則三</div>
+      <div class="desc">情境具體化<br>背景、資源、限制條件越精準，輸出越準</div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="content-wrapper" id="content"></div>
+
+<div class="footer">
+  Prompt 設計模板庫 — 基於約束式 Prompt 工程原則<br>
+  模板內 <span style="color:var(--orange)">橘色文字</span> 為需替換的變數
+</div>
+
+<script>
+const categories = [
+  {
+    id: 'engineering',
+    name: '工程類',
+    color: '#00e5a0',
+    prompts: [
+      {
+        title: 'Root Cause 根因推理鏈',
+        scenario: '適用：製程異常、設備故障、良率下降、FDC 告警等需要追因的場景',
+        why: '多數人只問「為什麼會這樣」，AI 就給一堆可能性。這個模板強制 AI 走因果鏈而不是關聯性猜測，並且要求標注每一步的證據強度，讓你能快速判斷哪條路徑值得驗證。',
+        prompt: `我遇到一個工程問題：<span class="placeholder">[描述現象，含時間、設備、量測數據]</span>
+
+請按以下結構分析：
+
+1. 現象確認：用我給的數據重述問題，標注哪些是「已確認事實」、哪些是「待驗證觀察」
+2. 因果鏈推理：列出最多 3 條因果路徑，每條路徑格式為：
+   根因假設 → 傳遞機制 → 預期現象 → 是否與實際吻合（吻合/部分吻合/不吻合）
+3. 排除項：明確列出你考慮過但排除的假設，說明排除理由
+4. 驗證建議：針對最可能的 1-2 條路徑，建議具體的驗證實驗或數據調閱
+
+約束：
+- 不可以用「可能是 A，也可能是 B，也可能是 C」的列舉式回答
+- 每個推論必須標注 [事實] [推論] [假設] 三者之一
+- 如果我給的資訊不足以判斷，直接告訴我還需要什麼數據`,
+        tags: ['constrain', 'verify', 'context']
+      },
+      {
+        title: 'DOE 設計審查',
+        scenario: '適用：實驗設計前的可行性審查、參數選擇、交互作用預判',
+        why: '工程師常犯的錯是直接跳進 DOE 矩陣設計，忽略了前置的「這個實驗值不值得做」判斷。這個模板先逼 AI 挑戰你的實驗假設，再幫你設計。',
+        prompt: `我計劃做一個 DOE 實驗：
+- 目標：<span class="placeholder">[改善什麼指標，目標值多少]</span>
+- 初步想調的因子：<span class="placeholder">[列出因子與水準]</span>
+- 製程背景：<span class="placeholder">[設備型號、膜層、當前 baseline 數據]</span>
+
+請先做以下審查，再進入 DOE 設計：
+
+【前置審查】
+1. 我選的因子中，有沒有已知交互作用強到必須考慮的組合？
+2. 有沒有哪個因子的影響在文獻/經驗上已經很明確，不需要再跑 DOE？
+3. 我的水準範圍是否合理？有沒有超出設備安全範圍或製程窗口？
+
+【審查通過後】
+4. 建議的 DOE 類型（全因子/部分因子/Taguchi/RSM）及理由
+5. 預估需要多少 wafer、跑多久
+6. 最大風險：如果實驗失敗，最可能的原因是什麼
+
+約束：
+- 審查階段如果發現致命問題，直接建議不做或修改方向，不要勉強給設計
+- 不要假設我有無限的 wafer 和機台時間`,
+        tags: ['constrain', 'verify', 'context']
+      },
+      {
+        title: 'SPC / FDC 異常研判',
+        scenario: '適用：SPC OOC、FDC 告警、製程偏移的快速研判與決策',
+        why: '告警響了之後，工程師最需要的不是「所有可能原因」，而是「現在該做什麼決策」。這個模板把分析和決策綁在一起，逼 AI 給 actionable 建議。',
+        prompt: `SPC/FDC 告警資訊：
+- 告警項目：<span class="placeholder">[參數名稱、OOC 規則、偏移量]</span>
+- 影響範圍：<span class="placeholder">[哪些 lot/wafer、哪個時間段]</span>
+- 已知背景：<span class="placeholder">[最近是否有 PM、recipe 變更、耗材更換]</span>
+
+請按以下框架回覆：
+
+1.【30 秒判斷】這是真異常還是假警報？依據是什麼？（標注 [事實] 或 [推論]）
+2.【分類】屬於哪種類型：漸變偏移 / 突變 / 週期性 / 單點異常？
+3.【最可能根因】給 1 個最可能的根因（不要列舉），說明推理邏輯
+4.【立即行動】現在該做什麼：Hold lot？繼續跑？叫設備？調 recipe？
+5.【驗證方法】怎麼在 30 分鐘內確認你的判斷對不對
+
+約束：
+- 不接受「建議持續觀察」這種不做決策的回答
+- 如果資訊真的不夠做判斷，告訴我缺什麼、去哪裡調`,
+        tags: ['constrain', 'verify', 'context', 'format']
+      }
+    ]
+  },
+  {
+    id: 'humanities',
+    name: '文組類',
+    color: '#a78bfa',
+    prompts: [
+      {
+        title: '深度論述生成器',
+        scenario: '適用：議論文、學術論點展開、政策分析、哲學辯證',
+        why: '多數人請 AI 寫論述，拿到的是「正反合」三段式八股文。這個模板要求 AI 先拆解論點的邏輯結構，再決定怎麼寫，避免形式先於思考。',
+        prompt: `我要寫一篇關於「<span class="placeholder">[主題]</span>」的論述。
+我的初步立場是：<span class="placeholder">[你的觀點，一句話]</span>
+
+請按以下步驟處理，不要直接開始寫文章：
+
+【步驟一：拆解】
+- 我的立場預設了哪些前提？這些前提中哪些是可被挑戰的？
+- 最強的反對論點是什麼？（不是稻草人，是你能想到最難反駁的那個）
+- 這個議題的核心張力在哪裡？（是價值衝突？事實爭議？定義分歧？）
+
+【步驟二：骨架】
+- 基於拆解結果，建議文章的論證結構（不是起承轉合，是邏輯推進的路徑）
+- 每個段落的功能標注：建立前提 / 提出證據 / 處理反論 / 推進結論
+
+【步驟三：寫作】——等我確認骨架後再進行
+
+約束：
+- 不要寫「有人認為 A，也有人認為 B，其實兩者都有道理」這種和稀泥的段落
+- 論述必須有明確立場，即使我的初步立場在拆解後被推翻也沒關係
+- 每個論點必須有具體支撐（數據、案例、邏輯推演），不可以只有抽象陳述`,
+        tags: ['constrain', 'verify', 'format']
+      },
+      {
+        title: '跨領域類比橋接器',
+        scenario: '適用：跨域思考、教學比喻設計、簡報概念溝通、創意發想',
+        why: '好的類比不是「A 像 B」這麼簡單，而是要找到結構性的映射關係。這個模板逼 AI 做深層結構對齊，而不是表面相似。',
+        prompt: `我想用「<span class="placeholder">[來源領域的概念]</span>」來解釋「<span class="placeholder">[目標領域的概念]</span>」。
+目標受眾是：<span class="placeholder">[誰，他們熟悉什麼、不熟悉什麼]</span>
+
+請按以下結構處理：
+
+1. 結構映射表：列出兩個領域之間至少 4 組對應關係
+   | 來源概念 | 目標概念 | 映射邏輯 |
+   不要只對應名詞，要對應「關係」和「機制」
+
+2. 類比的有效邊界：這個比喻在哪些方面成立，在哪些方面會誤導？明確標出「這裡比喻會破」的斷裂點
+
+3. 一段話版本：用 3-4 句話把這個類比講清楚，可以直接拿去跟人說的口語版
+
+4. 延伸問題：這個類比如果繼續推，會推出什麼有趣的新問題？
+
+約束：
+- 如果這兩個概念之間的結構映射太弱（低於 3 組有效對應），直接告訴我這個類比不好用，建議替代方案`,
+        tags: ['constrain', 'verify', 'context']
+      },
+      {
+        title: '批判性閱讀解構器',
+        scenario: '適用：拆解文章論證、識別邏輯漏洞、學術文獻審閱',
+        why: '大多數人請 AI「幫我摘要這篇文章」，拿到的是重點整理。但真正有價值的不是知道作者說了什麼，而是知道作者的推論哪裡有破綻。',
+        prompt: `請對以下內容進行批判性解構：
+
+<span class="placeholder">[貼上文章或論點]</span>
+
+分析框架：
+
+1.【論點還原】用一句話還原作者的核心主張（不是摘要，是最精煉的命題句）
+2.【前提拆解】這個主張成立需要哪些前提？逐條列出，並標注：
+   - [顯性前提] 作者明確說了的
+   - [隱性前提] 作者沒說但必須為真，主張才成立
+3.【最弱環節】上述前提中，哪一個最容易被攻擊？為什麼？
+4.【證據審計】作者用了哪些證據？每個證據的類型標注（統計數據/個案/權威引用/邏輯推演/類比）
+5.【反論設計】如果你要寫一篇反駁文，你的核心攻擊點是什麼？
+
+約束：
+- 不要先誇「這篇文章寫得很好」再提意見，直接進入分析
+- 即使你同意作者的結論，也要找出推論過程中的弱點`,
+        tags: ['constrain', 'verify', 'format']
+      }
+    ]
+  },
+  {
+    id: 'entertainment',
+    name: '娛樂類',
+    color: '#ff6b9d',
+    prompts: [
+      {
+        title: '影片腳本結構引擎',
+        scenario: '適用：YouTube 影片、Podcast 腳本、說書型內容、解說型影片',
+        why: 'AI 寫腳本最大的問題是「平鋪直敘」——從頭講到尾，沒有節奏起伏。這個模板用「注意力曲線」來設計結構，確保每 2-3 分鐘有一次抓回觀眾的鉤子。',
+        prompt: `主題：<span class="placeholder">[影片主題]</span>
+目標長度：<span class="placeholder">[幾分鐘]</span>
+目標觀眾：<span class="placeholder">[誰，他們為什麼會點進來]</span>
+
+請按以下結構設計腳本骨架（先不寫完整文稿）：
+
+【Hook — 前 15 秒】
+- 設計一個讓觀眾無法滑走的開場（二選一：反直覺事實 / 懸念問題）
+- 寫出具體的開場句
+
+【Promise — 15-45 秒】
+- 告訴觀眾「看完這支影片你會得到什麼」，要具體到可驗證
+
+【主體結構】
+- 拆成 3-5 個段落，每個段落標注：
+  · 段落功能（建立背景/製造衝突/提供洞見/情緒轉折）
+  · 該段落的「一句話核心」
+  · 注意力鉤子（這段結尾如何讓觀眾想繼續看下一段）
+
+【Pattern Interrupt 設計】
+- 每 2-3 分鐘需要一次節奏變化，標注位置和方式（視覺切換/反問/故事插入/數據衝擊）
+
+【CTA — 最後 30 秒】
+- 結尾行動呼籲，跟影片內容有因果關係（不是「記得按讚」）
+
+約束：
+- 每個段落核心必須能用一句話說完，說不完代表段落太散，需要拆分
+- 不要在開頭「今天我們要來聊聊...」這種零資訊開場`,
+        tags: ['constrain', 'format', 'context']
+      },
+      {
+        title: '世界觀設定壓力測試',
+        scenario: '適用：小說、遊戲、劇本的世界觀一致性檢查與擴展',
+        why: '創作者容易陷入「設定很酷但邏輯不自洽」的陷阱。這個模板不是幫你生設定，而是幫你壓測已有設定的內部一致性，找出破綻。',
+        prompt: `以下是我正在創作的作品的世界觀設定：
+
+<span class="placeholder">[貼上你的世界觀設定文件]</span>
+
+請進行以下壓力測試：
+
+1.【內部一致性檢查】
+   - 設定 A 和設定 B 之間有沒有矛盾？列出所有你找到的衝突點
+   - 如果這個世界的規則是 X，那 Y 情節邏輯上能不能發生？
+
+2.【推論延伸】
+   - 根據你設定的規則，這個世界裡「應該存在但你沒提到」的東西有哪些？
+   - 普通人在這個世界裡的日常生活會長什麼樣子？（最容易暴露設定漏洞的測試）
+
+3.【讀者會問的問題】
+   - 列出 5 個讀者看到這個設定後最可能提出的質疑
+   - 每個質疑你的設定目前能不能回答？不能的話建議怎麼補
+
+約束：
+- 你的任務是找碴，不是讚美。不要說「這個設定很有創意」
+- 如果整體設定是自洽的，也要指出「目前最薄弱、最容易在後續創作中踩雷」的部分`,
+        tags: ['constrain', 'verify']
+      }
+    ]
+  },
+  {
+    id: 'news',
+    name: '新聞時事類',
+    color: '#4da6ff',
+    prompts: [
+      {
+        title: '事件多維解讀框架',
+        scenario: '適用：重大新聞、政策變動、產業事件的深度理解',
+        why: '看新聞最怕的是「只看到表面事件」。這個模板強制 AI 從多個利害關係人的角度拆解同一個事件，並區分「已發生的事實」和「各方的詮釋」。',
+        prompt: `事件：<span class="placeholder">[描述事件，附上來源或關鍵事實]</span>
+
+請按以下框架分析：
+
+1.【事實層】只列出已確認發生的事情，不加任何詮釋。每條標注來源可信度（官方聲明/可靠媒體報導/未經證實）
+
+2.【利害關係人矩陣】
+   列出 3-5 個主要利害關係人，每個人：
+   - 在這件事裡的立場是什麼
+   - 他們希望你怎麼理解這件事（敘事框架）
+   - 他們沒說的是什麼（沉默的利益）
+
+3.【二階效應】
+   這個事件的直接影響大家都看得到。請分析：
+   - 第二層影響（因為 A 發生，所以 B 會被迫...）
+   - 第三層影響（因為 B 被迫做了 X，所以 C 可能...）
+   每層標注 [高確定性] [中確定性] [推測]
+
+4.【這件事不是什麼】
+   列出大眾最常見的 2-3 個誤讀，說明為什麼是誤讀
+
+約束：
+- 事實層和詮釋層嚴格分開，不可以在事實描述中夾帶價值判斷
+- 不要假裝中立，如果某一方的證據明顯比較強，直接說`,
+        tags: ['constrain', 'verify', 'format']
+      },
+      {
+        title: '資訊品質鑑定器',
+        scenario: '適用：判斷新聞可信度、識別帶風向文章、事實查核',
+        why: '直接問 AI「這是真的嗎」，AI 會給你模稜兩可的回答。這個模板逼 AI 做一份結構化的可信度報告，讓你自己判斷。',
+        prompt: `請對以下資訊進行品質鑑定：
+
+<span class="placeholder">[貼上文章、貼文、或資訊來源]</span>
+
+鑑定報告：
+
+1.【核心主張提取】這段內容要你相信什麼？用一句話講
+2.【來源審計】
+   - 作者/出處是誰？有沒有明確署名？
+   - 這個來源過去的可信度紀錄如何？
+   - 有沒有明顯的利益衝突？（出資方、立場傾向）
+3.【證據盤點】
+   - 文中引用了哪些證據？每個證據類型標注（原始數據/二手引用/匿名消息/個人觀點）
+   - 有沒有關鍵主張缺乏任何證據支撐？
+4.【修辭手法偵測】
+   - 有沒有使用情緒化用語、暗示性標題、選擇性呈現？
+   - 有沒有使用「很多人說」「據了解」這種模糊歸因？
+5.【可信度評級】
+   給一個 1-5 分的綜合評級，並說明理由
+
+約束：
+- 不要說「建議讀者自行判斷」，這是廢話。你做完分析後要給結論
+- 如果你無法判斷真偽，明確說「以下部分無法驗證」，不要假裝能`,
+        tags: ['constrain', 'verify', 'format']
+      }
+    ]
+  },
+  {
+    id: 'sidehustle',
+    name: '副業類',
+    color: '#ffd700',
+    prompts: [
+      {
+        title: '副業可行性壓測',
+        scenario: '適用：評估一個副業點子值不值得做，在投入之前先做可行性檢驗',
+        why: '多數人問 AI「這個副業能不能做」，AI 永遠說「可以，只要你夠努力」。這個模板逼 AI 做殘酷的可行性分析，幫你在浪費時間之前先看到致命問題。',
+        prompt: `我想做的副業：<span class="placeholder">[描述你的副業想法]</span>
+我的背景：<span class="placeholder">[相關技能、可投入時間（每週幾小時）、啟動資金]</span>
+目標：<span class="placeholder">[月收入目標、預期多久達成]</span>
+
+請做以下壓測，不要鼓勵我：
+
+1.【市場真相】
+   - 這個市場的真實規模有多大？（不要用「龐大」「成長中」這種形容詞，給具體數據或量級估算）
+   - 已經在做的人多不多？他們的收入中位數（不是頂端案例）大概是多少？
+   - 進入門檻是真的低，還是看起來低但隱性成本高？
+
+2.【致命假設檢查】
+   - 你的計畫要成功，有哪些事必須為真？逐條列出
+   - 這些假設中哪個最脆弱？
+
+3.【時間成本真相】
+   - 以你說的每週可投入時數，實際要多久才能達到目標收入？
+   - 前 3 個月你大概會賺多少？（誠實估計，不是理想情境）
+
+4.【不做的理由】
+   - 給我 3 個不應該做這件事的最強理由
+   - 如果這 3 個理由你都能反駁，那再做
+
+5.【如果要做】
+   - 最小可行方案是什麼？（花最少時間金錢驗證市場的方法）
+   - 第一個月的具體行動清單（不超過 5 項）
+
+約束：
+- 不可以用「只要堅持就會成功」這種話結尾
+- 如果你判斷這個點子大概率失敗，直接說，然後建議替代方向`,
+        tags: ['constrain', 'verify', 'context']
+      },
+      {
+        title: '定價策略推演',
+        scenario: '適用：freelance 接案定價、數位產品定價、服務定價',
+        why: '新手副業最大的錯誤是「看別人收多少就收多少」或「算成本加利潤」。這個模板從買方的支付意願出發，逆推合理定價。',
+        prompt: `我提供的服務/產品：<span class="placeholder">[具體描述交付物]</span>
+目標客戶：<span class="placeholder">[誰會買，他們的預算水平]</span>
+目前市場行情：<span class="placeholder">[你知道的競爭者價格區間]</span>
+我的投入時間：<span class="placeholder">[每個案子大約花多少時間]</span>
+
+請用以下框架推演定價：
+
+1.【買方價值分析】
+   - 客戶買這個東西，是為了解決什麼問題？
+   - 這個問題不解決的代價是多少？（時間成本/機會成本/直接損失）
+   - 你的服務能幫客戶省多少或賺多少？
+
+2.【定價錨點】
+   - 基於買方價值，理論上限價格是多少？
+   - 基於市場行情，實際可行區間是多少？
+   - 基於你的時間成本，底線價格是多少？（低於這個不值得做）
+
+3.【定價策略建議】
+   - 入門價（前 3 個案子，累積作品集用）
+   - 標準價（穩定期）
+   - 溢價條件（什麼情況下可以收更高，具體觸發條件）
+
+4.【不要犯的錯】
+   - 這個領域最常見的定價錯誤是什麼？
+
+約束：
+- 不要給我一個數字就結束，要給推理過程
+- 如果我的時間投入和收入目標算出來時薪低於基本工資，直接告訴我`,
+        tags: ['constrain', 'verify', 'context']
+      },
+      {
+        title: '內容變現路徑規劃',
+        scenario: '適用：自媒體變現、知識型創作者收入規劃、副業收入多元化',
+        why: '大多數內容創作者只想到「廣告收入」，這是最低效的變現方式。這個模板幫你從受眾特徵逆推最適合的收入堆疊組合。',
+        prompt: `我的內容主題：<span class="placeholder">[什麼領域]</span>
+目前規模：<span class="placeholder">[粉絲/訂閱數、月流量]</span>
+受眾輪廓：<span class="placeholder">[年齡、職業、他們為什麼追蹤你]</span>
+目前收入來源：<span class="placeholder">[有的話列出，沒有就寫「尚未變現」]</span>
+
+請設計收入堆疊策略：
+
+1.【受眾消費力分析】
+   你的受眾最可能為什麼付費？（不是你想賣什麼，是他們願意買什麼）
+   - 他們的痛點是什麼？
+   - 他們目前花錢在解決這個痛點的替代方案是什麼？
+
+2.【收入層級設計】
+   從低門檻到高門檻排列：
+   - 免費層（引流用，不賺錢但吸引人進來）
+   - 低價層（$5-30 的數位產品，具體建議品項）
+   - 中價層（$50-200 的課程/服務，具體建議）
+   - 高價層（$500+ 的諮詢/客製服務，是否適用）
+
+3.【優先序】
+   以你目前的規模，應該先做哪一層？為什麼？
+   預期做到第一筆收入需要多久？
+
+4.【不適合你的變現方式】
+   有哪些看似誘人但你的受眾不會買單的方式？
+
+約束：
+- 每個建議必須附上「你的受眾規模至少要多大才能啟動」的門檻
+- 不要建議「開線上課程」除非你能說明為什麼我的受眾會買課而不是看免費內容`,
+        tags: ['constrain', 'verify', 'context', 'format']
+      }
+    ]
+  }
+];
+
+// Render tabs
+const tabsEl = document.getElementById('tabs');
+const contentEl = document.getElementById('content');
+
+categories.forEach((cat, idx) => {
+  // Tab
+  const tab = document.createElement('div');
+  tab.className = `tab${idx === 0 ? ' active' : ''}`;
+  tab.dataset.id = cat.id;
+  tab.innerHTML = `<span class="dot" style="background:${cat.color}"></span>${cat.name}`;
+  tab.addEventListener('click', () => switchTab(cat.id));
+  tabsEl.appendChild(tab);
+
+  // Section
+  const section = document.createElement('div');
+  section.className = `category-section${idx === 0 ? ' active' : ''}`;
+  section.id = `section-${cat.id}`;
+
+  cat.prompts.forEach((p, pIdx) => {
+    const cardId = `${cat.id}-${pIdx}`;
+    const tagMap = {
+      constrain: ['約束解空間', 'tag-constrain'],
+      verify: ['可驗證推理', 'tag-verify'],
+      context: ['情境具體化', 'tag-context'],
+      format: ['格式鎖定', 'tag-format']
+    };
+
+    section.innerHTML += `
+      <div class="prompt-card" id="${cardId}">
+        <div class="card-header" onclick="togglePrompt('${cardId}')">
+          <div class="card-title-area">
+            <div class="card-title">${p.title}</div>
+            <div class="card-scenario">${p.scenario}</div>
+          </div>
+          <div class="card-toggle">▼</div>
+        </div>
+        <div class="card-body">
+          <div class="why-section">
+            <div class="why-title">為什麼這樣設計</div>
+            <div class="why-text">${p.why}</div>
+          </div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-label">Prompt 模板</span>
+              <button class="copy-btn" onclick="copyPrompt(this, '${cardId}')">複製</button>
+            </div>
+            <div class="prompt-text" id="text-${cardId}">${p.prompt}</div>
+          </div>
+          <div class="tag-row">
+            ${p.tags.map(t => `<span class="tag ${tagMap[t][1]}">${tagMap[t][0]}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  contentEl.appendChild(section);
+});
+
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.id === id));
+  document.querySelectorAll('.category-section').forEach(s => s.classList.toggle('active', s.id === `section-${id}`));
+}
+
+function togglePrompt(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function copyPrompt(btn, id) {
+  const el = document.getElementById(`text-${id}`);
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已複製 ✓';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '複製';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
